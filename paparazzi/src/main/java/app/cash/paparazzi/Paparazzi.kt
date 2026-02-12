@@ -23,6 +23,8 @@ import android.view.ViewGroup.LayoutParams
 import androidx.annotation.LayoutRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
+import app.cash.paparazzi.accessibility.ACCESSIBILITY_HIERARCHY_ARTIFACT_NAME
+import app.cash.paparazzi.accessibility.toAccessibilityHierarchyArtifact
 import com.android.ide.common.rendering.api.SessionParams.RenderingMode
 import org.junit.rules.TestRule
 import org.junit.runner.Description
@@ -126,7 +128,13 @@ public class Paparazzi @JvmOverloads constructor(
       onNewFrame = { frameHandler.handle(it) },
       useDeviceResolution = useDeviceResolution
     )
-    sdk.onAccessibilityHierarchiesGenerated = onAccessibilityHierarchiesGenerated
+    sdk.onAccessibilityHierarchiesGenerated = { hierarchies ->
+      (frameHandler as? ArtifactFrameHandler)?.handleArtifact(
+        ACCESSIBILITY_HIERARCHY_ARTIFACT_NAME,
+        hierarchies.toAccessibilityHierarchyArtifact()
+      )
+      onAccessibilityHierarchiesGenerated(hierarchies)
+    }
     sdk.setup()
     this.testName = testName
     sdk.prepare()

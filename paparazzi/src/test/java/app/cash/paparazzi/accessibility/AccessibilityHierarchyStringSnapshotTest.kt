@@ -3,6 +3,7 @@ package app.cash.paparazzi.accessibility
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.LinearLayout
 import android.widget.TextView
+import app.cash.paparazzi.ArtifactFrameHandler
 import app.cash.paparazzi.Flags
 import app.cash.paparazzi.Paparazzi
 import app.cash.paparazzi.Snapshot
@@ -16,11 +17,10 @@ import java.awt.image.BufferedImage
 
 class AccessibilityHierarchyStringSnapshotTest {
   private val events = mutableListOf<String>()
+  private val snapshotHandler = InMemorySnapshotHandler(events)
 
   @get:Rule
-  val paparazzi = Paparazzi(
-    snapshotHandler = InMemorySnapshotHandler(events)
-  )
+  val paparazzi = Paparazzi(snapshotHandler = snapshotHandler)
 
   @After
   fun clearHierarchyProperty() {
@@ -35,6 +35,7 @@ class AccessibilityHierarchyStringSnapshotTest {
     paparazzi.snapshot(accessibleView(), name = "default-off")
 
     assertThat(hierarchies).isEmpty()
+    assertThat(snapshotHandler.artifacts).isEmpty()
   }
 
   @Test
@@ -52,6 +53,19 @@ class AccessibilityHierarchyStringSnapshotTest {
       assertThat(frames.single()).contains("\"legendText\": \"First\"")
       assertThat(frames.single()).contains("\"legendText\": \"Second\"")
     }
+  }
+
+  @Test
+  fun `publishes accessibility hierarchy artifact when property enabled`() {
+    System.setProperty(Flags.ACCESSIBILITY_HIERARCHY_ARTIFACTS_ENABLED, "true")
+
+    paparazzi.snapshot(accessibleView(), name = "hierarchy-artifact")
+
+    assertThat(snapshotHandler.artifacts).hasSize(1)
+    val artifact = snapshotHandler.artifacts.single()
+    assertThat(artifact.name).isEqualTo(ACCESSIBILITY_HIERARCHY_ARTIFACT_NAME)
+    assertThat(artifact.content).contains("\"legendText\": \"First\"")
+    assertThat(artifact.content).contains("\"legendText\": \"Second\"")
   }
 
   @Test
@@ -84,13 +98,19 @@ class AccessibilityHierarchyStringSnapshotTest {
 private class InMemorySnapshotHandler(
   private val events: MutableList<String>
 ) : SnapshotHandler {
+  val artifacts = mutableListOf<Artifact>()
+
   override fun newFrameHandler(snapshot: Snapshot, frameCount: Int, fps: Int): SnapshotHandler.FrameHandler {
-    return object : SnapshotHandler.FrameHandler {
+    return object : SnapshotHandler.FrameHandler, ArtifactFrameHandler {
       override fun handle(image: BufferedImage) {
         events += "frame handled"
         if (snapshot.name == "failing-verification") {
           throw AssertionError("frame verification failed")
         }
+      }
+
+      override fun handleArtifact(name: String, content: String) {
+        artifacts += Artifact(name, content)
       }
 
       override fun close() {
@@ -101,3 +121,8 @@ private class InMemorySnapshotHandler(
 
   override fun close() = Unit
 }
+
+private data class Artifact(
+  val name: String,
+  val content: String
+)
