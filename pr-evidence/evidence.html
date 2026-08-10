@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Paparazzi #187 — per-suite report evidence</title>
+    <style type="text/css">
+    body {
+      background: #212121;
+      color: #ffffff;
+      font-family: sans-serif;
+      margin: 2em;
+    }
+    h1 { font-weight: normal; }
+    h2 { font-weight: normal; margin-top: 2em; color: #bbbbbb; }
+    p { max-width: 60em; line-height: 1.5; }
+    img {
+      max-width: 1100px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      margin-top: 0.5em;
+    }
+    code { background: #333; padding: 0.2em 0.4em; border-radius: 4px; }
+    .caption { color: #9e9e9e; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+<h1>Paparazzi #187 — one HTML page per test suite</h1>
+<p>
+  Evidence from a real run of <code>:sample:recordPaparazziDebug</code>
+  (<code>sample/build/reports/paparazzi/debug/</code>), captured with headless Chrome.
+  Before: every snapshot from every test class was rendered onto a single
+  <code>index.html</code>. After: <code>index.html</code> is a hub that links one page
+  per test suite, and each suite page renders only its own snapshots.
+</p>
+
+<h2>1. The new index.html hub</h2>
+<p>Lists every test suite as a link (11 suites, including two demo suites added to the sample for these screenshots).</p>
+<img src="10-hub-index-11suites.png" alt="index.html hub listing 11 suites">
+<p class="caption">10-hub-index-11suites.png — rendered DOM contains 11 <code>&lt;a class="suite"&gt;</code> links, one per test suite.</p>
+
+<h2>2. A realistic suite page — CheckoutSummaryDemoTest</h2>
+<p>
+  The exact scenario from the issue: one component, many state &times; theme combinations.
+  8 snapshots (loading / error / empty / success &times; light / dark) all on <b>one suite page</b>,
+  with per-run selectors.
+</p>
+<img src="11-suite-CheckoutSummaryDemoTest.png" alt="Checkout suite page with 8 snapshots">
+<p class="caption">11-suite-CheckoutSummaryDemoTest.png — rendered DOM contains exactly 8 <code>&lt;img&gt;</code> elements, one per recorded snapshot.</p>
+
+<h2>3. Another suite page — ProfileScreenDemoTest</h2>
+<p>6 snapshots (loading / signed-out / signed-in &times; light / dark), separate page.</p>
+<img src="12-suite-ProfileScreenDemoTest.png" alt="Profile suite page with 6 snapshots">
+<p class="caption">12-suite-ProfileScreenDemoTest.png</p>
+
+<h2>4. Real sample suites</h2>
+<p>Suite pages for the sample's own tests (rendered the same way, from the same run).</p>
+<img src="02-suite-ComposeA11yTest.png" alt="ComposeA11yTest suite page">
+<p class="caption">02-suite-ComposeA11yTest.png — 3 snapshots, rendered DOM has no references to any other suite (filter verified).</p>
+<img src="03-suite-WidgetTest.png" alt="WidgetTest suite page">
+<p class="caption">03-suite-WidgetTest.png</p>
+<img src="04-suite-LaunchViewTest.png" alt="LaunchViewTest suite page">
+<p class="caption">04-suite-LaunchViewTest.png</p>
+
+<h2>5. Original hub capture (9 suites)</h2>
+<img src="01-hub-index.png" alt="index.html hub listing 9 suites">
+<p class="caption">01-hub-index.png — earlier capture before the demo suites were added.</p>
+
+<h2>6. Rendered-DOM dumps (verification)</h2>
+<ul>
+  <li><a href="05-dom-hub.dom.html">05-dom-hub.dom.html</a> — hub DOM with all suite links</li>
+  <li><a href="06-dom-suite-ComposeA11yTest.dom.html">06-dom-suite-ComposeA11yTest.dom.html</a> — suite page DOM with filtered images</li>
+  <li><a href="13-dom-checkout.dom.html">13-dom-checkout.dom.html</a> — checkout suite DOM with 8 images</li>
+</ul>
+</body>
+</html>

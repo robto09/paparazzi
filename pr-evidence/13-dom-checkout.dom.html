@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head>
+    <style type="text/css">
+    body {
+      background: #212121;
+      text-align: center;
+    }
+
+    .report__header {
+      text-align: left;
+      padding: 1em;
+      color: #fff;
+      font-family: sans-serif;
+    }
+
+    .report__header a {
+      color: #fff;
+    }
+
+    .report__header h1 {
+      font-weight: normal;
+    }
+
+    .screen {
+      margin: 0.2em;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen img, .screen video {
+      width: 300px;
+    }
+
+    div.overlay__hovered {
+        display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(25, 0, 237, .68);
+      color: #fff;
+      opacity: 0;
+      display: none;
+      transition: 150ms;
+
+       -webkit-animation-name: slideIn;
+       -webkit-animation-duration: 0.4s;
+      animation-name: slideIn;
+      animation-duration: 0.4s;
+      animation-fill-mode: forwards;
+    }
+
+    @-webkit-keyframes slideIn {
+      from {bottom: -300px; opacity: 0}
+      to {bottom: 0; opacity: 1}
+    }
+
+    @keyframes slideIn {
+      from {bottom: -300px; opacity: 0}
+      to {bottom: 0; opacity: 1}
+    }
+
+    .test__details {
+      text-align: left;
+      padding-left: 1em;
+    }
+
+    .test__details__name,
+    .test__details__class,
+    .test__details__package {
+      line-height: 0.7em;
+    }
+
+    .test__details__timestamp {
+      margin-top: 2em;
+    }
+
+    .test__details__selector {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 2px solid #fff;
+      margin: .1em;
+      margin-bottom: 1.3em;
+      margin-top: 1em;
+    }
+
+    .test__details__selector:hover {
+      background-color: white;
+    }
+    </style>
+<script>
+  window.suite = "app.cash.paparazzi.sample.CheckoutSummaryDemoTest";
+</script><script src="../index.js"></script><script src="../paparazzi.js"></script></head>
+
+
+
+
+
+<body onload="bootstrap()">
+  <div class="report__header">
+    <a href="../index.html">All suites</a>
+    <h1>app.cash.paparazzi.sample.CheckoutSummaryDemoTest</h1>
+  </div>
+  <div id="rootContainer"><div class="screen"><img src="../images/179d6b9bb34c97aec8163186bff8b21ba0a6ffd7.png" style="display: inline;"><video autoplay="" loop="" style="display: none;"></video><div class="overlay"><p class="test__details test__details__name">checkoutSummary loading_light</p><p class="test__details test__details__class">CheckoutSummaryDemoTest</p><p class="test__details test__details__package">app.cash.paparazzi.sample</p><p class="test__details test__details__timestamp">2026-08-10T22:34:19.321Z</p><div class="test__details__selector run-20260810163417_afd718"></div></div></div><div class="screen"><img src="../images/b1dcbfd0d75fb2f908a96561597bc1e914402f0a.png" style="display: inline;"><video autoplay="" loop="" style="display: none;"></video><div class="overlay"><p class="test__details test__details__name">checkoutSummary error_light</p><p class="test__details test__details__class">CheckoutSummaryDemoTest</p><p class="test__details test__details__package">app.cash.paparazzi.sample</p><p class="test__details test__details__timestamp">2026-08-10T22:34:19.732Z</p><div class="test__details__selector run-20260810163417_afd718"></div></div></div><div class="screen"><img src="../images/3383bcdb0fac75e984966ba66b993ce1a12f61af.png" style="display: inline;"><video autoplay="" loop="" style="display: none;"></video><div class="overlay"><p class="test__details test__details__name">checkoutSummary empty_light</p><p class="test__details test__details__class">CheckoutSummaryDemoTest</p><p class="test__details test__details__package">app.cash.paparazzi.sample</p><p class="test__details test__details__timestamp">2026-08-10T22:34:19.809Z</p><div class="test__details__selector run-20260810163417_afd718"></div></div></div><div class="screen"><img src="../images/260aaaaf07649f071a24e67c988f84fd07b0774b.png" style="display: inline;"><video autoplay="" loop="" style="display: none;"></video><div class="overlay"><p class="test__details test__details__name">checkoutSummary success_light</p><p class="test__details test__details__class">CheckoutSummaryDemoTest</p><p class="test__details test__details__package">app.cash.paparazzi.sample</p><p class="test__details test__details__timestamp">2026-08-10T22:34:19.859Z</p><div class="test__details__selector run-20260810163417_afd718"></div></div></div><div class="screen"><img src="../images/0c18256ffbb99ddc21439e6c883073196e876e28.png" style="display: inline;"><video autoplay="" loop="" style="display: none;"></video><div class="overlay"><p class="test__details test__details__name">checkoutSummary loading_dark</p><p class="test__details test__details__class">CheckoutSummaryDemoTest</p><p class="test__details test__details__package">app.cash.paparazzi.sample</p><p class="test__details test__details__timestamp">2026-08-10T22:34:19.934Z</p><div class="test__details__selector run-20260810163417_afd718"></div></div></div><div class="screen"><img src="../images/752c2e784db16e87074d971a484668b36332e67c.png" style="display: inline;"><video autoplay="" loop="" style="display: none;"></video><div class="overlay"><p class="test__details test__details__name">checkoutSummary error_dark</p><p class="test__details test__details__class">CheckoutSummaryDemoTest</p><p class="test__details test__details__package">app.cash.paparazzi.sample</p><p class="test__details test__details__timestamp">2026-08-10T22:34:19.969Z</p><div class="test__details__selector run-20260810163417_afd718"></div></div></div><div class="screen"><img src="../images/0fa2852e3cea11ef17919895429ab038128616c8.png" style="display: inline;"><video autoplay="" loop="" style="display: none;"></video><div class="overlay"><p class="test__details test__details__name">checkoutSummary empty_dark</p><p class="test__details test__details__class">CheckoutSummaryDemoTest</p><p class="test__details test__details__package">app.cash.paparazzi.sample</p><p class="test__details test__details__timestamp">2026-08-10T22:34:20.012Z</p><div class="test__details__selector run-20260810163417_afd718"></div></div></div><div class="screen"><img src="../images/a6b01b7d141bf29d2729075f3c50cc4f3d35c6e6.png" style="display: inline;"><video autoplay="" loop="" style="display: none;"></video><div class="overlay"><p class="test__details test__details__name">checkoutSummary success_dark</p><p class="test__details test__details__class">CheckoutSummaryDemoTest</p><p class="test__details test__details__package">app.cash.paparazzi.sample</p><p class="test__details test__details__timestamp">2026-08-10T22:34:20.051Z</p><div class="test__details__selector run-20260810163417_afd718"></div></div></div></div>
+
+
+</body></html>
